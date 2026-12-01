@@ -22,7 +22,7 @@ The directory defaults are `/bot` and `/output`. No dependencies are required.
 
 ## Post addresses
 
-`POSTS.json` currently contains four placeholder addresses. Once the posts are published, replace them with the four real post addresses and resubmit the entry.
+The posts are published, and `POSTS.json` now carries the four real post addresses for the final submission.
 
 ## License
 
