@@ -27,3 +27,7 @@ The directory defaults are `/bot` and `/output`. No dependencies are required.
 ## License
 
 MIT License. Copyright (c) 2026 jianyunyi. See [LICENSE](LICENSE).
+
+## Status
+
+On 2026-12-01, the program was run twice locally with byte-identical output. The missing-input failure case was also checked: it exited 1 with a clear message on stderr.

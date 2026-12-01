@@ -13,16 +13,26 @@ async function main(): Promise<void> {
   const bytes = await readFile(join(botDir, 'POSTS.json'));
   const value: unknown = JSON.parse(bytes.toString('utf8'));
 
-  if (typeof value !== 'object' || value === null || !('posts' in value)) {
-    throw new Error('POSTS.json must contain a "posts" array');
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+    throw new Error('POSTS.json must be an object');
+  }
+  if (!('posts' in value) || !Array.isArray(value.posts)) {
+    throw new Error('POSTS.json "posts" is missing or is not an array');
   }
   const posts = value.posts;
-  if (!Array.isArray(posts) || posts.length < 1 || posts.length > 4 ||
-      !posts.every((post: unknown) => typeof post === 'string')) {
-    throw new Error('POSTS.json "posts" must be an array of 1–4 strings');
+  if (posts.length < 1 || posts.length > 4) {
+    throw new Error('POSTS.json "posts" must contain 1–4 entries');
+  }
+  if (!posts.every((post: unknown) => typeof post === 'string')) {
+    throw new Error('POSTS.json contains a post entry that is not a string');
   }
 
-  await writeFile(join(outputDir, 'POSTS.json'), bytes);
+  const outputPath = join(outputDir, 'POSTS.json');
+  await writeFile(outputPath, bytes);
+  const writtenBytes = await readFile(outputPath);
+  if (!bytes.equals(writtenBytes)) {
+    throw new Error('output POSTS.json bytes differ from the source');
+  }
 }
 
 main().catch((error: unknown) => {
